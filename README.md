@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/himalaya.png">
-  <img src="./assets/himalaya.gif" alt="Kaze Kylan slowly rises behind snowy ASCII Himalayan mountains, with a Nepal flag on the summit. From Nepal, with curiosity." width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/dotmatrix.png">
+  <img src="./assets/dotmatrix.gif" alt="Kaze Kylan in an interactive-style emerald and white dot matrix over Himalayan peaks, with a pulsing shockwave ring. From Nepal, with curiosity." width="100%">
 </picture>
 
 <br>
