@@ -1,5 +1,8 @@
 <p align="center">
-  <img width="100%" src="./assets/kaze-kylan.svg" alt="Kaze Kylan">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kaze-kylan-still.svg">
+    <img width="100%" src="./assets/kaze-kylan.svg" alt="Kaze Kylan">
+  </picture>
   <br>
   <strong>From Nepal, with curiosity.</strong>
 </p>
