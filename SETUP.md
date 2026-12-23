@@ -19,6 +19,10 @@ for reduced motion. It is a copy of the banner without the motion rules and
 keyframes. The older ASCII and dot-matrix designs and their generators
 remain available in this repository.
 
+The project illustrations come from [landscapes.py](scripts/landscapes.py).
+T4 uses a wireframe surface and FractalDash uses isometric blocks. Both
+star fields use a fixed seed so a data refresh keeps the artwork consistent.
+
 ## Public GitHub stats
 
 Run the generator from the repository root with Python 3.10 or later.
@@ -30,9 +34,11 @@ python3 scripts/build_cards.py
 ```
 
 The Refresh GitHub cards workflow runs on a daily schedule and supports
-manual runs. It commits changes to `assets/github.svg` and
-`assets/languages.svg`. If a run fails, the profile keeps the last
-snapshot. The first card shows its UTC date.
+manual runs. The generator updates the T4, FractalDash, GitHub and
+language cards in `assets/cards/`. Each project card shows the repository’s
+star and fork counts. The GitHub card totals stars and forks across
+original public projects and shows the UTC snapshot date. A failed run
+leaves the last snapshot in place.
 
 Language percentages use code bytes from original public projects. Forks
 and this profile repository are excluded. Languages beyond the top five

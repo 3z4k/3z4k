@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="38" viewBox="0 0 400 38">
+  <title>From Nepal, with curiosity.</title>
+  <style>
+    :root {color:#26262c}
+    @media (prefers-color-scheme:dark) { :root {color:#f7f4ee} }
+  </style>
+  <defs>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="5" x2="68"><stop stop-color="#ff913b" stop-opacity="0"/><stop offset="1" stop-color="#ff913b"/></linearGradient>
+    <g id="ray">
+      <path d="M5 19H68" stroke="url(#fade)"/>
+      <path d="M76 10Q76 19 84 19Q76 19 76 28Q76 19 68 19Q76 19 76 10" fill="#ff8636"/>
+    </g>
+  </defs>
+  <use href="#ray"/><use href="#ray" transform="translate(400) scale(-1 1)"/>
+  <text x="200" y="24.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="16" letter-spacing="-.3" font-weight="600" fill="currentColor">From Nepal, with curiosity.</text>
+</svg>

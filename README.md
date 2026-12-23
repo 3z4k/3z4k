@@ -4,24 +4,15 @@
     <img width="100%" src="./assets/kaze-kylan.svg" alt="Kaze Kylan">
   </picture>
   <br>
-  <strong>From Nepal, with curiosity.</strong>
+  <img src="./assets/signature.svg" width="400" alt="From Nepal, with curiosity.">
 </p>
 
-### Selected work
-
-**[T4 ↗](https://github.com/3z4k/T4)** &nbsp; `Rust` `CUDA` `Python`\
-A language model training framework with its own tensor engine, Python bindings and a desktop app.
-
-**[FractalDash ↗](https://github.com/3z4k/FractalDash)** &nbsp; `JS` `Cloudflare`\
-A dashboard for managing Minecraft server subdomains through Cloudflare DNS.
-
-<details>
-  <summary>Public GitHub stats</summary>
+<p align="center">
+  <a href="https://github.com/3z4k/T4"><picture><source media="(min-width: 960px)" width="49%" srcset="./assets/cards/t4.svg"><img src="./assets/cards/t4.svg" width="416" alt="T4 — Language model training in Rust with CUDA and Python bindings"></picture></a>
+  <a href="https://github.com/3z4k/FractalDash"><picture><source media="(min-width: 960px)" width="49%" srcset="./assets/cards/fractaldash.svg"><img src="./assets/cards/fractaldash.svg" width="416" alt="FractalDash — A Cloudflare DNS dashboard for Minecraft servers"></picture></a>
   <br>
-  <p align="center">
-    <img src="./assets/github.svg" alt="Public repositories, followers and project forks" width="408">
-    <img src="./assets/languages.svg" alt="Language mix by code size across original public projects" width="408">
-  </p>
-</details>
+  <a href="https://github.com/3z4k?tab=repositories"><picture><source media="(min-width: 960px)" width="49%" srcset="./assets/cards/github.svg"><img src="./assets/cards/github.svg" width="416" alt="Public repositories, followers, stars and forks"></picture></a>
+  <a href="./SETUP.md#public-github-stats"><picture><source media="(min-width: 960px)" width="49%" srcset="./assets/cards/languages.svg"><img src="./assets/cards/languages.svg" width="416" alt="Top programming languages by public code size"></picture></a>
+</p>
 
 <a href="./SETUP.md#artwork"><img width="100%" src="./assets/valley.svg" alt="Kathmandu skyline · Artwork credits"></a>
