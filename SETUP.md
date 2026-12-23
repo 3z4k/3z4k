@@ -1,40 +1,37 @@
-# Profile README
+# Kaze Kylan
 
-README.md appears on the GitHub profile at https://github.com/3z4k.
+[README.md](README.md) appears on [@3z4k](https://github.com/3z4k). The two
+featured projects link to their public repositories. All artwork and stats
+are served from this repository.
 
-The profile has one 12-second ASCII animation: Kaze Kylan rises behind layered
-Himalayan ridgelines, with a small Nepal flag. A still PNG is selected when a
-visitor prefers reduced motion. Two cards below show public GitHub profile
-counts and the language mix of original public projects.
+## Artwork
 
-All images live in this repository. There are no third-party card servers,
-project links, or project previews in the README.
+The [name banner](assets/kaze-kylan.svg) and [Kathmandu skyline](assets/valley.svg)
+adapt [Crown of the Khumbu](https://commons.wikimedia.org/wiki/File:Crown_of_the_Khumbu.jpg)
+by Megaurab09. The panorama was cropped, converted to grayscale, tinted and
+masked into the lettering and skyline. The photograph and both adaptations
+are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-## Regenerate
+The SVGs include the panorama as embedded WebP data. Their colors follow
+the viewer’s color scheme. The banner animates the sun, scarf and birds
+when the viewer allows motion. The older ASCII and dot-matrix designs and
+their generators remain available in this repository.
 
-The mountain animation needs Python 3.10+, Pillow from requirements.txt, and
-Menlo or DejaVu Sans Mono:
+## Public GitHub stats
 
-```sh
-python3 scripts/build_mountains.py
-```
-
-The card generator uses only Python's standard library and the public GitHub
-API. GITHUB_TOKEN is optional locally and supplied by GitHub Actions:
+Run the generator from the repository root with Python 3.10 or later.
+It uses the standard library and the GitHub API. A token is optional for
+local runs.
 
 ```sh
 python3 scripts/build_cards.py
 ```
 
-The Refresh GitHub cards workflow is scheduled daily and can also be started
-manually. If GitHub Actions is unavailable, the committed cards continue to
-display the last successfully generated public data, with its update date.
-Its token can write the two card SVGs in this repository. Language percentages
-use code bytes from original public repos, excluding this profile repository
-and forks. Private repositories and private activity are never queried.
+The Refresh GitHub cards workflow runs on a daily schedule and supports
+manual runs. It commits changes to `assets/github.svg` and
+`assets/languages.svg`. If a run fails, the profile keeps the last
+snapshot. The first card shows its UTC date.
 
-## Visual direction
-
-Night `#08131C`, glacier `#85B5C4`, snow `#D9ECEC`, dawn `#D9957D`,
-crimson `#C12D44`. Monospace throughout. The name is composited behind opaque
-mountain silhouettes, rises slowly, holds, then fades before the loop restarts.
+Language percentages use code bytes from original public projects. Forks
+and this profile repository are excluded. Languages beyond the top five
+are grouped under Other.

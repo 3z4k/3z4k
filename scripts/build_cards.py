@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate repository-owned GitHub cards in the Tertil dot-matrix aesthetic. No dependencies."""
+"""Generate repository-owned GitHub cards using the public API and Python standard library."""
 
 from collections import Counter
 from datetime import datetime, timezone
@@ -13,20 +13,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets'
 USER = '3z4k'
-COLORS = {
-    'TypeScript': '#4ade80',
-    'JavaScript': '#4ade80',
-    'Python': '#a1a1aa',
-    'Go': '#34d399',
-    'Rust': '#e4e4e7',
-    'EJS': '#4ade80',
-    'HTML': '#d4d4d8',
-    'CSS': '#86efac',
-    'Java': '#bbf7d0',
-    'C++': '#a7f3d0',
-    'Shell': '#71717a',
-}
-FALLBACK_PALETTE = ('#4ade80', '#e4e4e7', '#86efac', '#a1a1aa', '#34d399')
+PALETTE = ('#ed843e', '#e4af64', '#87a4b4', '#a29abb', '#97ab83', '#8a8988')
 
 
 def api(path):
@@ -42,7 +29,7 @@ def api(path):
         return json.load(response)
 
 
-def text(x, y, value, size=14, color='#f4f4f5', weight='400', anchor=None):
+def text(x, y, value, size=14, color='var(--fg)', weight='400', anchor=None):
     anchor_attr = f' text-anchor="{anchor}"' if anchor else ''
     weight_attr = f' font-weight="{weight}"' if weight != '400' else ''
     return (
@@ -51,36 +38,22 @@ def text(x, y, value, size=14, color='#f4f4f5', weight='400', anchor=None):
     )
 
 
-def card(title, description, body, card_id):
+def card(title, description, body):
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="196" viewBox="0 0 540 196" role="img">'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="408" height="166" viewBox="0 0 408 166" role="img">'
         f'<title>{escape(title)}</title><desc>{escape(description)}</desc>'
-        '<defs>'
-        f'<pattern id="dots-{card_id}" width="12" height="12" patternUnits="userSpaceOnUse">'
-        '<circle cx="6" cy="6" r="1.05" fill="#ffffff" fill-opacity="0.065"/>'
-        '</pattern>'
-        f'<linearGradient id="spec-{card_id}" x1="0" y1="0" x2="1" y2="0">'
-        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>'
-        '<stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>'
-        '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>'
-        '</linearGradient>'
-        f'<clipPath id="clip-{card_id}"><rect x="1" y="1" width="538" height="194" rx="16"/></clipPath>'
-        '</defs>'
-        '<rect x="1" y="1" width="538" height="194" rx="16" fill="#050505"/>'
-        f'<rect x="1" y="1" width="538" height="194" rx="16" fill="url(#dots-{card_id})" clip-path="url(#clip-{card_id})"/>'
-        '<rect x="1" y="1" width="538" height="194" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>'
-        f'<rect x="54" y="1" width="432" height="1" fill="url(#spec-{card_id})"/>'
-        '<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">'
+        '<style>'
+        ':root{--fg:#202023;--muted:#56585f;--bg:#fafaf9;--line:#dededc}'
+        '@media(prefers-color-scheme:dark){'
+        ':root{--fg:#faf8f4;--muted:#b9bcc4;--bg:#15191f;--line:#30363d}}'
+        '</style>'
+        '<rect x=".5" y=".5" width="407" height="165" rx="12" fill="var(--bg)" stroke="var(--line)"/>'
+        '<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">'
+        '<path d="M20 27a7 7 0 0 1 14 0Z" fill="#f3883d"/>'
+        '<path d="M19 29h16" stroke="var(--fg)" stroke-width="1.5"/>'
+        + text(44, 30, title, 14, weight='600')
         + body
-        + '</g></svg>'
-    )
-
-
-def header(label):
-    return (
-        '<circle cx="30" cy="30" r="6" fill="#4ade80" fill-opacity="0.18"/>'
-        '<circle cx="30" cy="30" r="3" fill="#4ade80"/>'
-        + text(44, 34, label, 13, '#a1a1aa')
+        + '</g></svg>\n'
     )
 
 
@@ -96,10 +69,9 @@ def main():
         page += 1
     original = [r for r in repos if not r['fork']]
     languages = Counter()
-    for repo in original:
-        # The profile's own artwork generator should not dominate the project mix.
-        if repo['name'].lower() != USER:
-            languages.update(api(f"repos/{USER}/{repo['name']}/languages"))
+    projects = [repo for repo in original if repo['name'].lower() != USER]
+    for repo in projects:
+        languages.update(api(f"repos/{USER}/{repo['name']}/languages"))
     updated = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     stats = [
         (user['public_repos'], 'public repos'),
@@ -107,67 +79,44 @@ def main():
         (sum(r['forks_count'] for r in original), 'project forks'),
     ]
 
-    # Card 1: GitHub stats
-    body = header('github / ' + USER)
-    for idx, (x, (value, label)) in enumerate(zip((28, 206, 384), stats)):
-        val_color = '#4ade80' if idx == 0 else '#f4f4f5'
-        body += text(x, 102, value, 38, val_color, weight='700')
-        body += text(x, 126, label, 12, '#71717a')
-    body += '<line x1="28" y1="152" x2="512" y2="152" stroke="#ffffff" stroke-opacity="0.07"/>'
-    body += text(28, 174, 'here since ' + user['created_at'][:4], 11, '#71717a')
-    body += text(512, 174, 'updated ' + updated, 11, '#52525b', anchor='end')
+    muted = 'var(--muted)'
+    body = text(388, 29, 'Since ' + user['created_at'][:4], 12, muted, anchor='end')
+    for x, (value, label) in zip((20, 157, 288), stats):
+        body += text(x, 80, value, 32, weight='700')
+        body += text(x, 102, label, 13, muted)
+    body += '<path d="M20 123H388" stroke="var(--line)"/>'
+    body += text(20, 148, 'Updated ' + updated, 12, muted)
 
     OUT.mkdir(exist_ok=True)
-    (OUT / 'github.svg').write_text(
-        card(
-            'GitHub profile stats',
-            ', '.join(f'{v} {label}' for v, label in stats),
-            body,
-            'gh',
-        )
-    )
+    (OUT / 'github.svg').write_text(card(
+        'GitHub', ', '.join(f'{v} {label}' for v, label in stats), body
+    ))
 
-    # Card 2: Languages
-    body = header('languages / public')
-    most = languages.most_common(5)
+    body = text(388, 29, 'By code size', 12, muted, anchor='end')
     total = sum(languages.values())
     if total:
-        # Track background
-        body += '<rect x="28" y="62" width="484" height="8" rx="4" fill="#ffffff" fill-opacity="0.06"/>'
-        # Clipped segmented bar
-        bar_x = 28.0
-        segments = ''
-        for idx, (name, count) in enumerate(most):
-            width = 484.0 * count / total
-            color = FALLBACK_PALETTE[idx % len(FALLBACK_PALETTE)]
-            segments += f'<rect x="{bar_x:.2f}" y="62" width="{max(0.0, width - 2):.2f}" height="8" rx="3" fill="{color}"/>'
-            bar_x += width
-        body += segments
-
-        y = 96
+        most = languages.most_common(5)
+        remainder = total - sum(count for _, count in most)
+        if remainder:
+            most.append(('Other', remainder))
+        x = 20.0
+        labels = []
         for index, (name, count) in enumerate(most):
-            col = index % 2
-            row = index // 2
-            px, py = 28 + col * 244, y + row * 21
-            color = FALLBACK_PALETTE[index % len(FALLBACK_PALETTE)]
-            body += f'<circle cx="{px + 4}" cy="{py - 4}" r="3.5" fill="{color}"/>'
-            body += text(px + 16, py, name, 12, '#e4e4e7')
-            body += text(px + 216, py, f'{count / total:.1%}', 12, '#71717a', anchor='end')
+            fraction = count / total
+            width = 368 * fraction
+            color = PALETTE[index]
+            body += f'<rect x="{x:.2f}" y="48" width="{width:.2f}" height="7" fill="{color}"/>'
+            x += width
+            px, py = 20 + (index % 2) * 194, 84 + (index // 2) * 30
+            body += f'<circle cx="{px + 4}" cy="{py - 4}" r="4" fill="{color}"/>'
+            body += text(px + 16, py, name, 13)
+            body += text(px + 174, py, f'{fraction:.1%}', 13, muted, anchor='end')
+            labels.append(f'{name} {fraction:.1%}')
+        description = ', '.join(labels)
     else:
-        body += text(28, 104, 'new code on the horizon.', 14, '#a1a1aa')
-
-    body += '<line x1="28" y1="154" x2="512" y2="154" stroke="#ffffff" stroke-opacity="0.07"/>'
-    body += text(28, 174, 'by code size / original repos', 11, '#71717a')
-    body += text(512, 174, f'{len(original)} repos', 11, '#52525b', anchor='end')
-
-    (OUT / 'languages.svg').write_text(
-        card(
-            'Public project languages',
-            ', '.join(f'{name} {count / total:.1%}' for name, count in most),
-            body,
-            'lang',
-        )
-    )
+        description = 'No public language data yet.'
+        body += text(20, 94, description, 14, muted)
+    (OUT / 'languages.svg').write_text(card('Project languages', description, body))
     print('Updated public GitHub profile and language cards.')
 
 
